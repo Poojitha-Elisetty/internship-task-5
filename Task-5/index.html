@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopLite — Colorful Full-Page Demo</title>
+  <meta name="description" content="ShopLite demo: full-page colorful e-commerce UI, cart, wishlist, modals, auth mock." />
+  <style>
+    :root{
+      --bg-dark: #061223;
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.75);
+      --accent1: #06b6d4;
+      --accent2: #f472b6;
+      --accent3: #facc15;
+      --cardAlpha: 0.18;
+      --radius: 12px;
+      --maxWidth: 1200px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#fff;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+      background-size: 300% 300%;
+      animation: bgShift 14s ease infinite;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    @keyframes bgShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .app {
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:20px;
+      gap:18px;
+    }
+
+    .container {
+      width:100%;
+      max-width:var(--maxWidth);
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:20px;
+      align-items:start;
+    }
+    @media (max-width:960px){
+      .container{grid-template-columns: 1fr; padding:0 8px;}
+    }
+
+    header.hdr{
+      width:100%;
+      max-width:var(--maxWidth);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;color:#021226;
+      background:linear-gradient(135deg,var(--accent2),var(--accent1));
+      box-shadow:0 8px 18px rgba(0,0,0,0.18);
+      font-size:18px;
+    }
+    .title{font-size:20px;font-weight:700}
+    .small{font-size:13px;color:rgba(255,255,255,0.85)}
+
+    .controls{display:flex;align-items:center;gap:10px}
+    .search{
+      padding:10px 12px;border-radius:12px;border:none;min-width:240px;
+      background:rgba(255,255,255,0.09);color:inherit;outline:none;
+    }
+    .btn{
+      padding:9px 12px;border-radius:10px;border:none;font-weight:700;cursor:pointer;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#021226;
+      box-shadow:0 6px 14px rgba(0,0,0,0.2);
+    }
+    .ghost{
+      padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#fff;cursor:pointer;
+    }
+
+    .products {
+      background: linear-gradient(180deg, rgba(255,255,255,var(--cardAlpha)), rgba(255,255,255,0.02));
+      border-radius:var(--radius);
+      padding:18px;
+      min-height:60vh;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      box-shadow: 0 10px 30px rgba(11,18,32,0.3);
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero {
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:14px;border-radius:12px;background:linear-gradient(90deg,rgba(11,20,40,0.06),rgba(11,20,40,0.02));
+    }
+    .hero h1{margin:0;font-size:22px}
+    .hero p{margin:0;color:rgba(255,255,255,0.9)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap:16px;
+      align-self:stretch;
+      width:100%;
+      margin-top:6px;
+    }
+
+    .card{
+      border-radius:10px;padding:10px;background:rgba(0,0,0,0.18);backdrop-filter:blur(4px);
+      display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,0.04);
+      transition:transform .18s ease,box-shadow .18s ease;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.35)}
+    .imgwrap{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#0a2330,#071224);display:flex;align-items:center;justify-content:center}
+    .imgwrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .name{font-weight:700}
+    .price{font-weight:800;color:var(--accent1)}
+
+    .side{
+      position:relative;
+      top:0;
+      align-self:start;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:12px;width:100%;
+      border:1px solid rgba(255,255,255,0.04);
+      min-height:220px;
+      box-shadow:0 10px 30px rgba(11,18,32,0.25);
+    }
+    @media (min-width:961px){
+      .side{position:sticky;top:28px;height:fit-content}
+    }
+    .cartlist{max-height:48vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+    .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px;border-radius:8px;background:rgba(0,0,0,0.12)}
+
+    .muted{color:var(--muted);font-size:13px}
+
+    .modal-backdrop{
+      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,12,0.6);z-index:1000;padding:16px;
+    }
+    .modal-panel{
+      width:100%;max-width:900px;border-radius:12px;padding:16px;background:linear-gradient(180deg,#071424,#041122);border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 20px 60px rgba(2,6,12,0.7);
+    }
+    .modal-row{display:flex;gap:12px}
+    .input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .transparent{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:8px 10px;border-radius:8px;color:inherit;cursor:pointer}
+    .cartbtn{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;padding:8px 12px;border-radius:8px;color:#021226;cursor:pointer;font-weight:700}
+
+    button:focus, .input:focus, .search:focus { outline:3px solid rgba(255,255,255,0.12); outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- header -->
+    <header class="hdr" role="banner" aria-label="ShopLite header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SL</div>
+        <div>
+          <div class="title">ShopLite</div>
+          <div class="small">Colorful Full-Page Demo</div>
+        </div>
+      </div>
+
+      <div class="controls" role="navigation" aria-label="top controls">
+        <input id="search" class="search" placeholder="Search products, e.g., mug, lamp" aria-label="Search products">
+        <button id="authBtn" class="ghost" aria-haspopup="dialog">Sign in</button>
+        <button id="wishOpen" class="ghost">Wishlist <span id="wishCount">0</span></button>
+        <button id="cartOpen" class="btn">Cart <span id="cartCount" style="margin-left:8px;background:#021826;padding:4px 8px;border-radius:999px">0</span></button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- main product area -->
+      <section class="products" aria-label="products">
+        <div class="hero">
+          <div>
+            <h1>Bright picks for you</h1>
+            <p class="muted">Full page layout, vibrant background. Lazy loaded images, responsive grid.</p>
+          </div>
+          <div class="muted">Total products: <span id="totalProducts">0</span></div>
+        </div>
+        <div class="grid" id="grid" aria-live="polite"></div>
+      </section>
+
+      <!-- sidebar cart -->
+      <aside class="side" aria-label="cart">
+        <h3 style="margin:0">Cart <span id="totalBadge" class="muted" style="float:right"></span></h3>
+        <div id="cartList" class="cartlist" role="list"></div>
+        <div class="actions" style="margin-top:12px">
+          <button id="clearCart" class="transparent">Clear</button>
+          <button id="checkout" class="cartbtn">Checkout</button>
+        </div>
+        <div style="margin-top:12px" class="muted">This is a demo: auth & checkout are mocked locally.</div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="modals"></div>
+
+  <script>
+  (function(){
+    /* ---------- Demo product data ---------- */
+    const PRODUCTS = [
+      {id:1,name:'Ceramic Mug',price:9.99,cat:'kitchen',img:'https://picsum.photos/seed/mug/400/300',desc:'Handmade ceramic mug — dishwasher safe.'},
+      {id:2,name:'Desk Lamp',price:45.00,cat:'home',img:'https://picsum.photos/seed/lamp/400/300',desc:'Minimal LED desk lamp with dimmer.'},
+      {id:3,name:'Canvas Print',price:29.5,cat:'decor',img:'https://picsum.photos/seed/canvas/400/300',desc:'High-quality wall canvas print.'},
+      {id:4,name:'Noise-cancelling Headset',price:79.99,cat:'electronics',img:'https://picsum.photos/seed/headset/400/300',desc:'Over-ear headset with long battery.'},
+      {id:5,name:'Planner Notebook',price:12.5,cat:'stationery',img:'https://picsum.photos/seed/notebook/400/300',desc:'Hardcover planner with monthly layout.'},
+      {id:6,name:'Potted Plant',price:16.0,cat:'garden',img:'https://picsum.photos/seed/plant/400/300',desc:'Low-maintenance indoor plant.'},
+      {id:7,name:'Bluetooth Speaker',price:39.99,cat:'electronics',img:'https://picsum.photos/seed/speaker/400/300',desc:'Portable wireless speaker with deep bass.'},
+      {id:8,name:'Travel Backpack',price:59.5,cat:'fashion',img:'https://picsum.photos/seed/backpack/400/300',desc:'Durable and water-resistant travel backpack.'},
+      {id:9,name:'Running Shoes',price:89.0,cat:'fashion',img:'https://picsum.photos/seed/shoes/400/300',desc:'Lightweight shoes for daily running and training.'},
+      {id:10,name:'Scented Candle',price:14.75,cat:'home',img:'https://picsum.photos/seed/candle/400/300',desc:'Aromatic soy candle with lavender fragrance.'},
+      {id:11,name:'Smart Watch',price:129.99,cat:'electronics',img:'https://picsum.photos/seed/watch/400/300',desc:'Track fitness, heart rate, and notifications.'},
+      {id:12,name:'Coffee Beans',price:18.25,cat:'kitchen',img:'https://picsum.photos/seed/coffee/400/300',desc:'Premium roasted coffee beans — 1kg pack.'},
+      {id:13,name:'Wireless Mouse',price:24.5,cat:'electronics',img:'https://picsum.photos/seed/mouse/400/300',desc:'Ergonomic wireless mouse with fast response.'},
+      {id:14,name:'Throw Blanket',price:34.99,cat:'home',img:'https://picsum.photos/seed/blanket/400/300',desc:'Soft cotton blanket for cozy evenings.'},
+      {id:15,name:'Sunglasses',price:22.0,cat:'fashion',img:'https://picsum.photos/seed/sunglasses/400/300',desc:'Stylish UV-protected sunglasses.'},
+      {id:16,name:'Water Bottle',price:11.5,cat:'kitchen',img:'https://picsum.photos/seed/bottle/400/300',desc:'Insulated stainless steel bottle — 750ml.'},
+      {id:17,name:'Yoga Mat',price:27.0,cat:'fitness',img:'https://picsum.photos/seed/yoga/400/300',desc:'Non-slip yoga mat for home & studio workouts.'},
+      {id:18,name:'Gaming Keyboard',price:69.99,cat:'electronics',img:'https://picsum.photos/seed/keyboard/400/300',desc:'Mechanical RGB keyboard with fast switches.'},
+      {id:19,name:'Wall Clock',price:19.75,cat:'decor',img:'https://picsum.photos/seed/clock/400/300',desc:'Minimal round wall clock — silent movement.'},
+      {id:20,name:'Leather Wallet',price:42.5,cat:'fashion',img:'https://picsum.photos/seed/wallet/400/300',desc:'Handcrafted leather wallet with multiple slots.'}
+    ];
+
+    /* ---------- App state ---------- */
+    const state = {
+      q: '',
+      items: JSON.parse(localStorage.getItem('sl_cart') || '{}'),
+      wishlist: JSON.parse(localStorage.getItem('sl_wish') || '[]'),
+      user: JSON.parse(localStorage.getItem('sl_user') || 'null')
+    };
+
+    /* ---------- DOM refs ---------- */
+    const grid = document.getElementById('grid');
+    const cartList = document.getElementById('cartList');
+    const cartCount = document.getElementById('cartCount');
+    const totalBadge = document.getElementById('totalBadge');
+    const wishOpen = document.getElementById('wishOpen');
+    const wishCount = document.getElementById('wishCount');
+    const authBtn = document.getElementById('authBtn');
+    const modals = document.getElementById('modals');
+    const search = document.getElementById('search');
+    const totalProducts = document.getElementById('totalProducts');
+
+    /* ---------- Helpers ---------- */
+    function format(n){ return n.toLocaleString(undefined,{style:'currency',currency:'USD'}); }
+    function save(){ localStorage.setItem('sl_cart', JSON.stringify(state.items)); localStorage.setItem('sl_wish', JSON.stringify(state.wishlist)); }
+
+    /* ---------- Rendering Products ---------- */
+    function render(){
+      let filtered = PRODUCTS.filter(p=>p.name.toLowerCase().includes(state.q.toLowerCase()));
+      totalProducts.textContent = filtered.length;
+      grid.innerHTML = filtered.map(p=>`
+        <div class="card">
+          <div class="imgwrap"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+          <div class="meta"><div class="name">${p.name}</div><div class="price">${format(p.price)}</div></div>
+          <div class="muted" style="font-size:12px">${p.desc}</div>
+          <div class="actions">
+            <button class="transparent" onclick="addWish(${p.id})">♡</button>
+            <button class="cartbtn" onclick="addCart(${p.id})">Add</button>
+          </div>
+        </div>
+      `).join('');
+      wishCount.textContent = state.wishlist.length;
+      renderCart();
+    }
+
+    /* ---------- Cart Logic ---------- */
+    window.addCart = function(id){
+      state.items[id]=(state.items[id]||0)+1;
+      save(); render();
+    }
+    window.addWish = function(id){
+      if(!state.wishlist.includes(id)) state.wishlist.push(id);
+      save(); render();
+    }
+    function renderCart(){
+      let keys = Object.keys(state.items);
+      let total=0; cartList.innerHTML='';
+      for(let id of keys){
+        let p=PRODUCTS.find(x=>x.id==id); let qty=state.items[id];
+        let row=document.createElement('div');
+        row.className='cart-row';
+        row.innerHTML=`<div>${p.name} × ${qty}</div><div>${format(p.price*qty)}</div>`;
+        cartList.appendChild(row);
+        total+=p.price*qty;
+      }
+      cartCount.textContent = keys.length;
+      totalBadge.textContent = total>0 ? format(total): '';
+    }
+
+    /* ---------- Events ---------- */
+    search.addEventListener('input',e=>{state.q=e.target.value;render();});
+    document.getElementById('clearCart').onclick=()=>{state.items={};save();render();}
+    document.getElementById('checkout').onclick=()=>alert('Checkout is mocked locally.');
+    wishOpen.onclick=()=>{
+      let wishItems = state.wishlist.map(id=>PRODUCTS.find(p=>p.id===id));
+      openModal(`<h2>Wishlist</h2>
+        <div>${wishItems.length?wishItems.map(p=>`<div>${p.name} — ${format(p.price)}</div>`).join(''):'No items'}</div>`);
+    };
+    authBtn.onclick=()=>{
+      if(state.user){ if(confirm('Sign out?')){state.user=null;localStorage.removeItem('sl_user');updateAuth();} }
+      else{
+        openModal(`<h2>Sign in</h2>
+          <form id="loginForm">
+            <input class="input" placeholder="Email" type="email" required><br>
+            <input class="input" placeholder="Password" type="password" required><br>
+            <button class="btn" style="margin-top:10px">Sign in</button>
+          </form>`);
+        document.getElementById('loginForm').onsubmit=(e)=>{e.preventDefault();state.user={email:e.target[0].value};localStorage.setItem('sl_user',JSON.stringify(state.user));closeModal();updateAuth();};
+      }
+    };
+    function updateAuth(){ authBtn.textContent=state.user?state.user.email.split('@')[0]:'Sign in'; }
+
+    /* ---------- Modal ---------- */
+    function openModal(html){ modals.innerHTML=`<div class="modal-backdrop" role="dialog"><div class="modal-panel">${html}<div style="text-align:right"><button onclick="closeModal()" class="transparent">Close</button></div></div></div>`; }
+    window.closeModal=function(){ modals.innerHTML=''; }
+
+    /* ---------- Init ---------- */
+    updateAuth(); render();
+  })();
+  </script>
+</body>
+</html>
